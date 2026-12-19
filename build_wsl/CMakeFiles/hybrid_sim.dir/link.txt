@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/hybrid_sim.dir/link.d CMakeFiles/hybrid_sim.dir/src/main.cpp.o -o hybrid_sim  libaero_gnc_core.a /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/target/release/libgnc_rust.a -lpthread -lm -ldl

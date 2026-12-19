@@ -1,0 +1,38 @@
+{
+  "unit_tests": {
+    "rk4_quaternion_ok": true,
+    "aero_trilinear_ok": true,
+    "fin_limiter_ok": true,
+    "interlock_3gate_ok": true,
+    "geofence_fts_ok": true
+  },
+  "test1_apn": {
+    "miss_distance_m": 0.7806,
+    "threshold_m": 1.5,
+    "pass": true
+  },
+  "test2_dacg": {
+    "terminal_pitch_deg": 90.0000,
+    "gimbal_lock_free": true,
+    "fin_stall_free": true,
+    "pass": true
+  },
+  "test3_gnss_outage": {
+    "cep_m": 2.3406,
+    "threshold_m": 5.0,
+    "gnss_lost_activated": true,
+    "pass": true
+  },
+  "test4_latency_memory": {
+    "mean_us": 0.3261,
+    "p99_us": 0.5210,
+    "max_us": 59.5140,
+    "threshold_us": 100.0,
+    "heap_allocs": 0,
+    "pass": true
+  },
+  "blackbox": {
+    "frames_written": 1480,
+    "frames_dropped": 0
+  }
+}
