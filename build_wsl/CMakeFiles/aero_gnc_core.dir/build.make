@@ -114,10 +114,24 @@ CMakeFiles/aero_gnc_core.dir/src/physics/wind_turbulence.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/aero_gnc_core.dir/src/physics/wind_turbulence.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/src/physics/wind_turbulence.cpp -o CMakeFiles/aero_gnc_core.dir/src/physics/wind_turbulence.cpp.s
 
+CMakeFiles/aero_gnc_core.dir/src/physics/sensor_actuator_models.cpp.o: CMakeFiles/aero_gnc_core.dir/flags.make
+CMakeFiles/aero_gnc_core.dir/src/physics/sensor_actuator_models.cpp.o: /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/src/physics/sensor_actuator_models.cpp
+CMakeFiles/aero_gnc_core.dir/src/physics/sensor_actuator_models.cpp.o: CMakeFiles/aero_gnc_core.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/build_wsl/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/aero_gnc_core.dir/src/physics/sensor_actuator_models.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/aero_gnc_core.dir/src/physics/sensor_actuator_models.cpp.o -MF CMakeFiles/aero_gnc_core.dir/src/physics/sensor_actuator_models.cpp.o.d -o CMakeFiles/aero_gnc_core.dir/src/physics/sensor_actuator_models.cpp.o -c /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/src/physics/sensor_actuator_models.cpp
+
+CMakeFiles/aero_gnc_core.dir/src/physics/sensor_actuator_models.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/aero_gnc_core.dir/src/physics/sensor_actuator_models.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/src/physics/sensor_actuator_models.cpp > CMakeFiles/aero_gnc_core.dir/src/physics/sensor_actuator_models.cpp.i
+
+CMakeFiles/aero_gnc_core.dir/src/physics/sensor_actuator_models.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/aero_gnc_core.dir/src/physics/sensor_actuator_models.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/src/physics/sensor_actuator_models.cpp -o CMakeFiles/aero_gnc_core.dir/src/physics/sensor_actuator_models.cpp.s
+
 CMakeFiles/aero_gnc_core.dir/src/aerodynamics/aero_lookup.cpp.o: CMakeFiles/aero_gnc_core.dir/flags.make
 CMakeFiles/aero_gnc_core.dir/src/aerodynamics/aero_lookup.cpp.o: /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/src/aerodynamics/aero_lookup.cpp
 CMakeFiles/aero_gnc_core.dir/src/aerodynamics/aero_lookup.cpp.o: CMakeFiles/aero_gnc_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/build_wsl/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/aero_gnc_core.dir/src/aerodynamics/aero_lookup.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/build_wsl/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/aero_gnc_core.dir/src/aerodynamics/aero_lookup.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/aero_gnc_core.dir/src/aerodynamics/aero_lookup.cpp.o -MF CMakeFiles/aero_gnc_core.dir/src/aerodynamics/aero_lookup.cpp.o.d -o CMakeFiles/aero_gnc_core.dir/src/aerodynamics/aero_lookup.cpp.o -c /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/src/aerodynamics/aero_lookup.cpp
 
 CMakeFiles/aero_gnc_core.dir/src/aerodynamics/aero_lookup.cpp.i: cmake_force
@@ -131,7 +145,7 @@ CMakeFiles/aero_gnc_core.dir/src/aerodynamics/aero_lookup.cpp.s: cmake_force
 CMakeFiles/aero_gnc_core.dir/src/aerodynamics/fin_efficiency.cpp.o: CMakeFiles/aero_gnc_core.dir/flags.make
 CMakeFiles/aero_gnc_core.dir/src/aerodynamics/fin_efficiency.cpp.o: /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/src/aerodynamics/fin_efficiency.cpp
 CMakeFiles/aero_gnc_core.dir/src/aerodynamics/fin_efficiency.cpp.o: CMakeFiles/aero_gnc_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/build_wsl/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/aero_gnc_core.dir/src/aerodynamics/fin_efficiency.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/build_wsl/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/aero_gnc_core.dir/src/aerodynamics/fin_efficiency.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/aero_gnc_core.dir/src/aerodynamics/fin_efficiency.cpp.o -MF CMakeFiles/aero_gnc_core.dir/src/aerodynamics/fin_efficiency.cpp.o.d -o CMakeFiles/aero_gnc_core.dir/src/aerodynamics/fin_efficiency.cpp.o -c /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/src/aerodynamics/fin_efficiency.cpp
 
 CMakeFiles/aero_gnc_core.dir/src/aerodynamics/fin_efficiency.cpp.i: cmake_force
@@ -142,10 +156,24 @@ CMakeFiles/aero_gnc_core.dir/src/aerodynamics/fin_efficiency.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/aero_gnc_core.dir/src/aerodynamics/fin_efficiency.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/src/aerodynamics/fin_efficiency.cpp -o CMakeFiles/aero_gnc_core.dir/src/aerodynamics/fin_efficiency.cpp.s
 
+CMakeFiles/aero_gnc_core.dir/src/network/udp_telemetry.cpp.o: CMakeFiles/aero_gnc_core.dir/flags.make
+CMakeFiles/aero_gnc_core.dir/src/network/udp_telemetry.cpp.o: /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/src/network/udp_telemetry.cpp
+CMakeFiles/aero_gnc_core.dir/src/network/udp_telemetry.cpp.o: CMakeFiles/aero_gnc_core.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/build_wsl/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/aero_gnc_core.dir/src/network/udp_telemetry.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/aero_gnc_core.dir/src/network/udp_telemetry.cpp.o -MF CMakeFiles/aero_gnc_core.dir/src/network/udp_telemetry.cpp.o.d -o CMakeFiles/aero_gnc_core.dir/src/network/udp_telemetry.cpp.o -c /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/src/network/udp_telemetry.cpp
+
+CMakeFiles/aero_gnc_core.dir/src/network/udp_telemetry.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/aero_gnc_core.dir/src/network/udp_telemetry.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/src/network/udp_telemetry.cpp > CMakeFiles/aero_gnc_core.dir/src/network/udp_telemetry.cpp.i
+
+CMakeFiles/aero_gnc_core.dir/src/network/udp_telemetry.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/aero_gnc_core.dir/src/network/udp_telemetry.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/src/network/udp_telemetry.cpp -o CMakeFiles/aero_gnc_core.dir/src/network/udp_telemetry.cpp.s
+
 CMakeFiles/aero_gnc_core.dir/src/safety/fts_geofence.cpp.o: CMakeFiles/aero_gnc_core.dir/flags.make
 CMakeFiles/aero_gnc_core.dir/src/safety/fts_geofence.cpp.o: /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/src/safety/fts_geofence.cpp
 CMakeFiles/aero_gnc_core.dir/src/safety/fts_geofence.cpp.o: CMakeFiles/aero_gnc_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/build_wsl/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/aero_gnc_core.dir/src/safety/fts_geofence.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/build_wsl/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/aero_gnc_core.dir/src/safety/fts_geofence.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/aero_gnc_core.dir/src/safety/fts_geofence.cpp.o -MF CMakeFiles/aero_gnc_core.dir/src/safety/fts_geofence.cpp.o.d -o CMakeFiles/aero_gnc_core.dir/src/safety/fts_geofence.cpp.o -c /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/src/safety/fts_geofence.cpp
 
 CMakeFiles/aero_gnc_core.dir/src/safety/fts_geofence.cpp.i: cmake_force
@@ -159,7 +187,7 @@ CMakeFiles/aero_gnc_core.dir/src/safety/fts_geofence.cpp.s: cmake_force
 CMakeFiles/aero_gnc_core.dir/src/telemetry/flight_blackbox.cpp.o: CMakeFiles/aero_gnc_core.dir/flags.make
 CMakeFiles/aero_gnc_core.dir/src/telemetry/flight_blackbox.cpp.o: /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/src/telemetry/flight_blackbox.cpp
 CMakeFiles/aero_gnc_core.dir/src/telemetry/flight_blackbox.cpp.o: CMakeFiles/aero_gnc_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/build_wsl/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/aero_gnc_core.dir/src/telemetry/flight_blackbox.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/build_wsl/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/aero_gnc_core.dir/src/telemetry/flight_blackbox.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/aero_gnc_core.dir/src/telemetry/flight_blackbox.cpp.o -MF CMakeFiles/aero_gnc_core.dir/src/telemetry/flight_blackbox.cpp.o.d -o CMakeFiles/aero_gnc_core.dir/src/telemetry/flight_blackbox.cpp.o -c /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/src/telemetry/flight_blackbox.cpp
 
 CMakeFiles/aero_gnc_core.dir/src/telemetry/flight_blackbox.cpp.i: cmake_force
@@ -173,7 +201,7 @@ CMakeFiles/aero_gnc_core.dir/src/telemetry/flight_blackbox.cpp.s: cmake_force
 CMakeFiles/aero_gnc_core.dir/drivers_c/dma_transfer.c.o: CMakeFiles/aero_gnc_core.dir/flags.make
 CMakeFiles/aero_gnc_core.dir/drivers_c/dma_transfer.c.o: /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/drivers_c/dma_transfer.c
 CMakeFiles/aero_gnc_core.dir/drivers_c/dma_transfer.c.o: CMakeFiles/aero_gnc_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/build_wsl/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building C object CMakeFiles/aero_gnc_core.dir/drivers_c/dma_transfer.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/build_wsl/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building C object CMakeFiles/aero_gnc_core.dir/drivers_c/dma_transfer.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/aero_gnc_core.dir/drivers_c/dma_transfer.c.o -MF CMakeFiles/aero_gnc_core.dir/drivers_c/dma_transfer.c.o.d -o CMakeFiles/aero_gnc_core.dir/drivers_c/dma_transfer.c.o -c /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/drivers_c/dma_transfer.c
 
 CMakeFiles/aero_gnc_core.dir/drivers_c/dma_transfer.c.i: cmake_force
@@ -187,7 +215,7 @@ CMakeFiles/aero_gnc_core.dir/drivers_c/dma_transfer.c.s: cmake_force
 CMakeFiles/aero_gnc_core.dir/drivers_c/imu_spi_driver.c.o: CMakeFiles/aero_gnc_core.dir/flags.make
 CMakeFiles/aero_gnc_core.dir/drivers_c/imu_spi_driver.c.o: /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/drivers_c/imu_spi_driver.c
 CMakeFiles/aero_gnc_core.dir/drivers_c/imu_spi_driver.c.o: CMakeFiles/aero_gnc_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/build_wsl/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building C object CMakeFiles/aero_gnc_core.dir/drivers_c/imu_spi_driver.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/build_wsl/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building C object CMakeFiles/aero_gnc_core.dir/drivers_c/imu_spi_driver.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/aero_gnc_core.dir/drivers_c/imu_spi_driver.c.o -MF CMakeFiles/aero_gnc_core.dir/drivers_c/imu_spi_driver.c.o.d -o CMakeFiles/aero_gnc_core.dir/drivers_c/imu_spi_driver.c.o -c /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/drivers_c/imu_spi_driver.c
 
 CMakeFiles/aero_gnc_core.dir/drivers_c/imu_spi_driver.c.i: cmake_force
@@ -201,7 +229,7 @@ CMakeFiles/aero_gnc_core.dir/drivers_c/imu_spi_driver.c.s: cmake_force
 CMakeFiles/aero_gnc_core.dir/drivers_c/pwm_actuator.c.o: CMakeFiles/aero_gnc_core.dir/flags.make
 CMakeFiles/aero_gnc_core.dir/drivers_c/pwm_actuator.c.o: /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/drivers_c/pwm_actuator.c
 CMakeFiles/aero_gnc_core.dir/drivers_c/pwm_actuator.c.o: CMakeFiles/aero_gnc_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/build_wsl/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building C object CMakeFiles/aero_gnc_core.dir/drivers_c/pwm_actuator.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/build_wsl/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building C object CMakeFiles/aero_gnc_core.dir/drivers_c/pwm_actuator.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/aero_gnc_core.dir/drivers_c/pwm_actuator.c.o -MF CMakeFiles/aero_gnc_core.dir/drivers_c/pwm_actuator.c.o.d -o CMakeFiles/aero_gnc_core.dir/drivers_c/pwm_actuator.c.o -c /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/drivers_c/pwm_actuator.c
 
 CMakeFiles/aero_gnc_core.dir/drivers_c/pwm_actuator.c.i: cmake_force
@@ -212,18 +240,65 @@ CMakeFiles/aero_gnc_core.dir/drivers_c/pwm_actuator.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/aero_gnc_core.dir/drivers_c/pwm_actuator.c.s"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/drivers_c/pwm_actuator.c -o CMakeFiles/aero_gnc_core.dir/drivers_c/pwm_actuator.c.s
 
+CMakeFiles/aero_gnc_core.dir/drivers_c/watchdog_monitor.c.o: CMakeFiles/aero_gnc_core.dir/flags.make
+CMakeFiles/aero_gnc_core.dir/drivers_c/watchdog_monitor.c.o: /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/drivers_c/watchdog_monitor.c
+CMakeFiles/aero_gnc_core.dir/drivers_c/watchdog_monitor.c.o: CMakeFiles/aero_gnc_core.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/build_wsl/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building C object CMakeFiles/aero_gnc_core.dir/drivers_c/watchdog_monitor.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/aero_gnc_core.dir/drivers_c/watchdog_monitor.c.o -MF CMakeFiles/aero_gnc_core.dir/drivers_c/watchdog_monitor.c.o.d -o CMakeFiles/aero_gnc_core.dir/drivers_c/watchdog_monitor.c.o -c /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/drivers_c/watchdog_monitor.c
+
+CMakeFiles/aero_gnc_core.dir/drivers_c/watchdog_monitor.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/aero_gnc_core.dir/drivers_c/watchdog_monitor.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/drivers_c/watchdog_monitor.c > CMakeFiles/aero_gnc_core.dir/drivers_c/watchdog_monitor.c.i
+
+CMakeFiles/aero_gnc_core.dir/drivers_c/watchdog_monitor.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/aero_gnc_core.dir/drivers_c/watchdog_monitor.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/drivers_c/watchdog_monitor.c -o CMakeFiles/aero_gnc_core.dir/drivers_c/watchdog_monitor.c.s
+
+CMakeFiles/aero_gnc_core.dir/drivers_c/hal_comms.c.o: CMakeFiles/aero_gnc_core.dir/flags.make
+CMakeFiles/aero_gnc_core.dir/drivers_c/hal_comms.c.o: /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/drivers_c/hal_comms.c
+CMakeFiles/aero_gnc_core.dir/drivers_c/hal_comms.c.o: CMakeFiles/aero_gnc_core.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/build_wsl/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building C object CMakeFiles/aero_gnc_core.dir/drivers_c/hal_comms.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/aero_gnc_core.dir/drivers_c/hal_comms.c.o -MF CMakeFiles/aero_gnc_core.dir/drivers_c/hal_comms.c.o.d -o CMakeFiles/aero_gnc_core.dir/drivers_c/hal_comms.c.o -c /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/drivers_c/hal_comms.c
+
+CMakeFiles/aero_gnc_core.dir/drivers_c/hal_comms.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/aero_gnc_core.dir/drivers_c/hal_comms.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/drivers_c/hal_comms.c > CMakeFiles/aero_gnc_core.dir/drivers_c/hal_comms.c.i
+
+CMakeFiles/aero_gnc_core.dir/drivers_c/hal_comms.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/aero_gnc_core.dir/drivers_c/hal_comms.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/drivers_c/hal_comms.c -o CMakeFiles/aero_gnc_core.dir/drivers_c/hal_comms.c.s
+
+CMakeFiles/aero_gnc_core.dir/drivers_c/flight_recorder.c.o: CMakeFiles/aero_gnc_core.dir/flags.make
+CMakeFiles/aero_gnc_core.dir/drivers_c/flight_recorder.c.o: /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/drivers_c/flight_recorder.c
+CMakeFiles/aero_gnc_core.dir/drivers_c/flight_recorder.c.o: CMakeFiles/aero_gnc_core.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/build_wsl/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building C object CMakeFiles/aero_gnc_core.dir/drivers_c/flight_recorder.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/aero_gnc_core.dir/drivers_c/flight_recorder.c.o -MF CMakeFiles/aero_gnc_core.dir/drivers_c/flight_recorder.c.o.d -o CMakeFiles/aero_gnc_core.dir/drivers_c/flight_recorder.c.o -c /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/drivers_c/flight_recorder.c
+
+CMakeFiles/aero_gnc_core.dir/drivers_c/flight_recorder.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/aero_gnc_core.dir/drivers_c/flight_recorder.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/drivers_c/flight_recorder.c > CMakeFiles/aero_gnc_core.dir/drivers_c/flight_recorder.c.i
+
+CMakeFiles/aero_gnc_core.dir/drivers_c/flight_recorder.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/aero_gnc_core.dir/drivers_c/flight_recorder.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/drivers_c/flight_recorder.c -o CMakeFiles/aero_gnc_core.dir/drivers_c/flight_recorder.c.s
+
 # Object files for target aero_gnc_core
 aero_gnc_core_OBJECTS = \
 "CMakeFiles/aero_gnc_core.dir/src/physics/eom_solver.cpp.o" \
 "CMakeFiles/aero_gnc_core.dir/src/physics/atmosphere_1976.cpp.o" \
 "CMakeFiles/aero_gnc_core.dir/src/physics/wind_turbulence.cpp.o" \
+"CMakeFiles/aero_gnc_core.dir/src/physics/sensor_actuator_models.cpp.o" \
 "CMakeFiles/aero_gnc_core.dir/src/aerodynamics/aero_lookup.cpp.o" \
 "CMakeFiles/aero_gnc_core.dir/src/aerodynamics/fin_efficiency.cpp.o" \
+"CMakeFiles/aero_gnc_core.dir/src/network/udp_telemetry.cpp.o" \
 "CMakeFiles/aero_gnc_core.dir/src/safety/fts_geofence.cpp.o" \
 "CMakeFiles/aero_gnc_core.dir/src/telemetry/flight_blackbox.cpp.o" \
 "CMakeFiles/aero_gnc_core.dir/drivers_c/dma_transfer.c.o" \
 "CMakeFiles/aero_gnc_core.dir/drivers_c/imu_spi_driver.c.o" \
-"CMakeFiles/aero_gnc_core.dir/drivers_c/pwm_actuator.c.o"
+"CMakeFiles/aero_gnc_core.dir/drivers_c/pwm_actuator.c.o" \
+"CMakeFiles/aero_gnc_core.dir/drivers_c/watchdog_monitor.c.o" \
+"CMakeFiles/aero_gnc_core.dir/drivers_c/hal_comms.c.o" \
+"CMakeFiles/aero_gnc_core.dir/drivers_c/flight_recorder.c.o"
 
 # External object files for target aero_gnc_core
 aero_gnc_core_EXTERNAL_OBJECTS =
@@ -231,16 +306,21 @@ aero_gnc_core_EXTERNAL_OBJECTS =
 libaero_gnc_core.a: CMakeFiles/aero_gnc_core.dir/src/physics/eom_solver.cpp.o
 libaero_gnc_core.a: CMakeFiles/aero_gnc_core.dir/src/physics/atmosphere_1976.cpp.o
 libaero_gnc_core.a: CMakeFiles/aero_gnc_core.dir/src/physics/wind_turbulence.cpp.o
+libaero_gnc_core.a: CMakeFiles/aero_gnc_core.dir/src/physics/sensor_actuator_models.cpp.o
 libaero_gnc_core.a: CMakeFiles/aero_gnc_core.dir/src/aerodynamics/aero_lookup.cpp.o
 libaero_gnc_core.a: CMakeFiles/aero_gnc_core.dir/src/aerodynamics/fin_efficiency.cpp.o
+libaero_gnc_core.a: CMakeFiles/aero_gnc_core.dir/src/network/udp_telemetry.cpp.o
 libaero_gnc_core.a: CMakeFiles/aero_gnc_core.dir/src/safety/fts_geofence.cpp.o
 libaero_gnc_core.a: CMakeFiles/aero_gnc_core.dir/src/telemetry/flight_blackbox.cpp.o
 libaero_gnc_core.a: CMakeFiles/aero_gnc_core.dir/drivers_c/dma_transfer.c.o
 libaero_gnc_core.a: CMakeFiles/aero_gnc_core.dir/drivers_c/imu_spi_driver.c.o
 libaero_gnc_core.a: CMakeFiles/aero_gnc_core.dir/drivers_c/pwm_actuator.c.o
+libaero_gnc_core.a: CMakeFiles/aero_gnc_core.dir/drivers_c/watchdog_monitor.c.o
+libaero_gnc_core.a: CMakeFiles/aero_gnc_core.dir/drivers_c/hal_comms.c.o
+libaero_gnc_core.a: CMakeFiles/aero_gnc_core.dir/drivers_c/flight_recorder.c.o
 libaero_gnc_core.a: CMakeFiles/aero_gnc_core.dir/build.make
 libaero_gnc_core.a: CMakeFiles/aero_gnc_core.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/build_wsl/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Linking CXX static library libaero_gnc_core.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/build_wsl/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Linking CXX static library libaero_gnc_core.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/aero_gnc_core.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/aero_gnc_core.dir/link.txt --verbose=$(VERBOSE)
 

@@ -1,39 +1,44 @@
 #include "physics/eom_solver.hpp"
+#include "physics/coordinate_frames.hpp"
 #include <algorithm>
 #include <cmath>
 
 namespace Physics {
 
 namespace {
-constexpr double kGravity = 9.80665; // [m/s^2]
+constexpr double kGravity = kStandardGravity; // [m/s^2]
 
 inline Eigen::Matrix3d enforce_symmetric_inertia(const Eigen::Matrix3d& I) {
     // Preserve full Ixx, Iyy, Izz and Ixz cross-coupling (symmetric tensor)
     Eigen::Matrix3d sym = Eigen::Matrix3d::Zero();
-    sym(0, 0) = std::max(1e-6, I(0, 0));
-    sym(1, 1) = std::max(1e-6, I(1, 1));
-    sym(2, 2) = std::max(1e-6, I(2, 2));
+    sym(0, 0) = std::isfinite(I(0, 0)) ? std::max(1e-6, I(0, 0)) : 1.0;
+    sym(1, 1) = std::isfinite(I(1, 1)) ? std::max(1e-6, I(1, 1)) : 1.0;
+    sym(2, 2) = std::isfinite(I(2, 2)) ? std::max(1e-6, I(2, 2)) : 1.0;
     const double ixz = 0.5 * (I(0, 2) + I(2, 0));
     const double ixy = 0.5 * (I(0, 1) + I(1, 0));
     const double iyz = 0.5 * (I(1, 2) + I(2, 1));
-    sym(0, 2) = ixz;
-    sym(2, 0) = ixz;
-    sym(0, 1) = ixy;
-    sym(1, 0) = ixy;
-    sym(1, 2) = iyz;
-    sym(2, 1) = iyz;
+    sym(0, 2) = std::isfinite(ixz) ? ixz : 0.0;
+    sym(2, 0) = sym(0, 2);
+    sym(0, 1) = std::isfinite(ixy) ? ixy : 0.0;
+    sym(1, 0) = sym(0, 1);
+    sym(1, 2) = std::isfinite(iyz) ? iyz : 0.0;
+    sym(2, 1) = sym(1, 2);
     return sym;
 }
 
-inline Eigen::Quaterniond normalize_quat_safe(const Eigen::Quaterniond& q) {
-    Eigen::Quaterniond out = q;
-    const double n = out.norm();
-    if (n > 1e-12 && std::isfinite(n)) {
-        out.coeffs() /= n;
-    } else {
-        out = Eigen::Quaterniond::Identity();
+inline Eigen::Matrix3d invert_inertia_guarded(const Eigen::Matrix3d& I) {
+    Eigen::Matrix3d inv;
+    if (!safe_invert_mat3(I, inv)) {
+        inv = Eigen::Matrix3d::Zero();
+        inv(0, 0) = 1.0 / std::max(1e-6, I(0, 0));
+        inv(1, 1) = 1.0 / std::max(1e-6, I(1, 1));
+        inv(2, 2) = 1.0 / std::max(1e-6, I(2, 2));
     }
-    return out;
+    return inv;
+}
+
+inline Eigen::Quaterniond normalize_quat_safe(const Eigen::Quaterniond& q) {
+    return normalize_quat_guarded(q);
 }
 } // namespace
 
@@ -48,13 +53,13 @@ EomSolver::EomSolver(double mass, const Eigen::Matrix3d& inertia_tensor)
       empty_inertia_(enforce_symmetric_inertia(inertia_tensor)),
       full_inertia_(enforce_symmetric_inertia(inertia_tensor)),
       inertia_tensor_(enforce_symmetric_inertia(inertia_tensor)),
-      inv_inertia_tensor_(inertia_tensor_.inverse()),
+      inv_inertia_tensor_(invert_inertia_guarded(inertia_tensor_)),
       propellant_configured_(false) {}
 
 void EomSolver::update_mass_and_inertia(double new_mass, const Eigen::Matrix3d& new_inertia) {
-    mass_ = std::max(1e-6, new_mass);
+    mass_ = std::isfinite(new_mass) ? std::max(1e-6, new_mass) : mass_;
     inertia_tensor_ = enforce_symmetric_inertia(new_inertia);
-    inv_inertia_tensor_ = inertia_tensor_.inverse();
+    inv_inertia_tensor_ = invert_inertia_guarded(inertia_tensor_);
 }
 
 void EomSolver::configure_propellant(double dry_mass,
@@ -78,7 +83,7 @@ void EomSolver::configure_propellant(double dry_mass,
     mass_ = dry_mass_ + propellant_mass_;
     cg_position_ = cg_empty_ + frac * (cg_full_ - cg_empty_);
     inertia_tensor_ = enforce_symmetric_inertia(empty_inertia_ + frac * (full_inertia_ - empty_inertia_));
-    inv_inertia_tensor_ = inertia_tensor_.inverse();
+    inv_inertia_tensor_ = invert_inertia_guarded(inertia_tensor_);
 }
 
 double EomSolver::consume_propellant(double mass_flow_rate, double dt) {
@@ -93,7 +98,7 @@ double EomSolver::consume_propellant(double mass_flow_rate, double dt) {
     mass_ = dry_mass_ + propellant_mass_;
     cg_position_ = cg_empty_ + frac * (cg_full_ - cg_empty_);
     inertia_tensor_ = enforce_symmetric_inertia(empty_inertia_ + frac * (full_inertia_ - empty_inertia_));
-    inv_inertia_tensor_ = inertia_tensor_.inverse();
+    inv_inertia_tensor_ = invert_inertia_guarded(inertia_tensor_);
     return burned;
 }
 
@@ -204,27 +209,7 @@ void EomSolver::apply_stage_separation_impulse(StateVector& state, double separa
 }
 
 Eigen::Vector3d EomSolver::quaternion_to_euler(const Eigen::Quaterniond& q_in) {
-    const Eigen::Quaterniond q = normalize_quat_safe(q_in);
-    const double w = q.w();
-    const double x = q.x();
-    const double y = q.y();
-    const double z = q.z();
-
-    // Roll (x-axis rotation)
-    const double sinr_cosp = 2.0 * (w * x + y * z);
-    const double cosr_cosp = 1.0 - 2.0 * (x * x + y * y);
-    const double roll = std::atan2(sinr_cosp, cosr_cosp);
-
-    // Pitch (y-axis rotation) clamped safely for +/-90 deg vertical flight
-    const double sinp = 2.0 * (w * y - z * x);
-    const double pitch = std::asin(std::clamp(sinp, -1.0, 1.0));
-
-    // Yaw (z-axis rotation)
-    const double siny_cosp = 2.0 * (w * z + x * y);
-    const double cosy_cosp = 1.0 - 2.0 * (y * y + z * z);
-    const double yaw = std::atan2(siny_cosp, cosy_cosp);
-
-    return Eigen::Vector3d(roll, pitch, yaw);
+    return quat_to_euler_zyx_safe(q_in);
 }
 
 } // namespace Physics

@@ -1,6 +1,15 @@
+#![cfg_attr(not(feature = "std"), no_std)]
+#![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::panic))]
+#![allow(clippy::not_unsafe_ptr_arg_deref)]
+
+pub mod control;
+pub mod frames;
 pub mod guidance;
+#[cfg(feature = "std")]
 pub mod interface;
+pub mod math;
 pub mod navigation;
+pub mod redundancy;
 pub mod safety;
 
 use guidance::guidance_laws::ProportionalNavigation;
@@ -93,9 +102,10 @@ fn quat_to_pitch_rad(w: f64, x: f64, y: f64, z: f64) -> f64 {
     } else {
         sinp
     };
-    clamped.asin()
+    math::asin(clamped)
 }
 
+#[cfg(feature = "std")]
 #[no_mangle]
 pub extern "C" fn rust_gnc_init(target_x: f64, target_y: f64, target_z: f64) -> *mut GncContext {
     let ctx = GncContext {
@@ -110,6 +120,7 @@ pub extern "C" fn rust_gnc_init(target_x: f64, target_y: f64, target_z: f64) -> 
     Box::into_raw(Box::new(ctx))
 }
 
+#[cfg(feature = "std")]
 #[no_mangle]
 pub extern "C" fn rust_gnc_destroy(ctx: *mut GncContext) {
     if !ctx.is_null() {
@@ -293,8 +304,8 @@ pub extern "C" fn rust_gnc_step_full(
         let dx = ekf_pos[0] - context.launch_pad_pos[0];
         let dy = ekf_pos[1] - context.launch_pad_pos[1];
         let dz = ekf_pos[2] - context.launch_pad_pos[2];
-        let sep_m = (dx * dx + dy * dy + dz * dz).sqrt();
-        let accel_mag = (inp.imu_ax * inp.imu_ax + inp.imu_ay * inp.imu_ay + inp.imu_az * inp.imu_az).sqrt();
+        let sep_m = math::sqrt(dx * dx + dy * dy + dz * dz);
+        let accel_mag = math::sqrt(inp.imu_ax * inp.imu_ax + inp.imu_ay * inp.imu_ay + inp.imu_az * inp.imu_az);
         let in_corridor = context.loiter.is_in_descent_corridor(
             ekf_pos[0],
             ekf_pos[1],
@@ -379,6 +390,136 @@ pub extern "C" fn rust_gnc_step_full(
             out.apn_az = a_cmd[2];
             out.desired_pitch_rad = quat_to_pitch_rad(s.q0, s.q1, s.q2, s.q3);
             out.dacg_phase = LoiterPhase::HoldingOrbit as u8;
+        }
+    }
+}
+
+#[cfg(test)]
+mod robustness_fuzz_tests {
+    use super::*;
+    use crate::control::control_allocation::ReconfigurableAllocator;
+    use crate::control::gain_scheduled_pid::GainScheduledController;
+    use crate::frames::{euler_zyx_to_quat, invert_mat3, quat_integrate_exp, quat_to_euler_zyx};
+    use crate::redundancy::tmr::{TmrFlightComputer, TmrVoteInput};
+
+    #[test]
+    fn fuzz_extreme_inputs_never_panic_or_emit_nan() {
+        let extremes = [
+            0.0,
+            -0.0,
+            1e-308,
+            -1e-308,
+            1e-6,
+            1.0,
+            -1.0,
+            1e6,
+            -1e6,
+            1e150,
+            -1e150,
+            f64::INFINITY,
+            f64::NEG_INFINITY,
+            f64::NAN,
+        ];
+
+        let mut ekf = ExtendedKalmanFilter::new();
+        let mut ctrl = GainScheduledController::new(0.35);
+        let alloc = ReconfigurableAllocator::new(0.35);
+        let mut tmr = TmrFlightComputer::new(1000.0, 0.0, 100.0);
+
+        for &v in &extremes {
+            let q = euler_zyx_to_quat(v, v * 0.5, -v);
+            let q_next = quat_integrate_exp(q, [v, -v, v * 0.2], v);
+            let (r, p, y) = quat_to_euler_zyx(q_next);
+            assert!(r.is_finite() && p.is_finite() && y.is_finite());
+
+            let _ = invert_mat3([[v, 0.0, 0.0], [0.0, v, 0.0], [0.0, 0.0, v]]);
+
+            ekf.predict_imu_ned([v, -v, v], [v, v, -v], v);
+            ekf.update_gnss([v, v, v], [-v, v, 0.0]);
+            let u = ctrl.update(v, -v, v, v, v, 0.01);
+            assert!(u.is_finite());
+
+            let out_alloc = alloc.allocate([v, -v, v]);
+            for &d in &out_alloc.fin_deflections_rad {
+                assert!(d.is_finite());
+            }
+
+            let tv = tmr.step(&TmrVoteInput {
+                x: v,
+                y: -v,
+                z: v,
+                vx: v,
+                vy: v,
+                vz: -v,
+                q,
+            });
+            assert!(tv.delta_pitch.is_finite());
+            assert!(tv.delta_yaw.is_finite());
+            assert!(tv.delta_roll.is_finite());
+        }
+    }
+
+    #[test]
+    fn ekf_rejects_spoofed_gnss_jump_and_imu_spike() {
+        let mut ekf = ExtendedKalmanFilter::new();
+        ekf.initialize([100.0, 20.0, 500.0], [200.0, 0.0, 0.0], [1.0, 0.0, 0.0, 0.0]);
+
+        // Normal GNSS update accepted
+        assert!(ekf.update_gnss_gated([100.5, 20.2, 500.1], [200.0, 0.0, 0.0], 500.0));
+        assert!(!ekf.is_gnss_lost());
+        assert_eq!(ekf.rejected_outliers(), 0);
+
+        // Spoofed 500m GNSS jump must be rejected by Mahalanobis gate
+        assert!(!ekf.update_gnss_gated([600.0, -400.0, 500.0], [200.0, 0.0, 0.0], 500.0));
+        assert!(ekf.is_gnss_lost());
+        assert_eq!(ekf.rejected_outliers(), 1);
+        assert!((ekf.state().pos[0] - 100.5).abs() < 1.0);
+
+        // Non-physical 200G IMU spike must be rejected
+        ekf.predict_imu_ned([2000.0, 0.0, 0.0], [0.0, 0.0, 0.0], 0.01);
+        assert_eq!(ekf.rejected_outliers(), 2);
+        assert!((ekf.state().pos[0] - 100.5).abs() < 1.0);
+    }
+
+    #[cfg(feature = "std")]
+    proptest::proptest! {
+        #[test]
+        fn proptest_frames_and_control_never_panic_or_nan(
+            a in -1e12_f64..1e12_f64,
+            b in -1e12_f64..1e12_f64,
+            c in -1e12_f64..1e12_f64,
+            dt in -1.0_f64..1.0_f64,
+        ) {
+            let q = euler_zyx_to_quat(a, b, c);
+            let q_next = quat_integrate_exp(q, [a, b, c], dt);
+            let (r, p, y) = quat_to_euler_zyx(q_next);
+            proptest::prop_assert!(r.is_finite() && p.is_finite() && y.is_finite());
+
+            let _ = invert_mat3([[a, b, 0.0], [0.0, b, c], [a, 0.0, c]]);
+
+            let mut ctrl = GainScheduledController::new(0.35);
+            let u = ctrl.update(a, b, c, a.abs(), b.abs(), dt);
+            proptest::prop_assert!(u.is_finite());
+
+            let alloc = ReconfigurableAllocator::new(0.35);
+            let alloc_out = alloc.allocate([a, b, c]);
+            for &d in &alloc_out.fin_deflections_rad {
+                proptest::prop_assert!(d.is_finite());
+            }
+
+            let mut tmr = TmrFlightComputer::new(1000.0, 0.0, 100.0);
+            let tv = tmr.step(&TmrVoteInput {
+                x: a,
+                y: b,
+                z: c,
+                vx: a,
+                vy: b,
+                vz: c,
+                q,
+            });
+            proptest::prop_assert!(tv.delta_pitch.is_finite());
+            proptest::prop_assert!(tv.delta_yaw.is_finite());
+            proptest::prop_assert!(tv.delta_roll.is_finite());
         }
     }
 }

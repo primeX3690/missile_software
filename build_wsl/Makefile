@@ -168,6 +168,19 @@ sitl_harness/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sitl_harness.dir/build.make CMakeFiles/sitl_harness.dir/build
 .PHONY : sitl_harness/fast
 
+#=============================================================================
+# Target rules for targets named monte_carlo_runner
+
+# Build rule for target.
+monte_carlo_runner: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 monte_carlo_runner
+.PHONY : monte_carlo_runner
+
+# fast build rule for target.
+monte_carlo_runner/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/monte_carlo_runner.dir/build.make CMakeFiles/monte_carlo_runner.dir/build
+.PHONY : monte_carlo_runner/fast
+
 drivers_c/dma_transfer.o: drivers_c/dma_transfer.c.o
 .PHONY : drivers_c/dma_transfer.o
 
@@ -191,6 +204,54 @@ drivers_c/dma_transfer.s: drivers_c/dma_transfer.c.s
 drivers_c/dma_transfer.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/aero_gnc_core.dir/build.make CMakeFiles/aero_gnc_core.dir/drivers_c/dma_transfer.c.s
 .PHONY : drivers_c/dma_transfer.c.s
+
+drivers_c/flight_recorder.o: drivers_c/flight_recorder.c.o
+.PHONY : drivers_c/flight_recorder.o
+
+# target to build an object file
+drivers_c/flight_recorder.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/aero_gnc_core.dir/build.make CMakeFiles/aero_gnc_core.dir/drivers_c/flight_recorder.c.o
+.PHONY : drivers_c/flight_recorder.c.o
+
+drivers_c/flight_recorder.i: drivers_c/flight_recorder.c.i
+.PHONY : drivers_c/flight_recorder.i
+
+# target to preprocess a source file
+drivers_c/flight_recorder.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/aero_gnc_core.dir/build.make CMakeFiles/aero_gnc_core.dir/drivers_c/flight_recorder.c.i
+.PHONY : drivers_c/flight_recorder.c.i
+
+drivers_c/flight_recorder.s: drivers_c/flight_recorder.c.s
+.PHONY : drivers_c/flight_recorder.s
+
+# target to generate assembly for a file
+drivers_c/flight_recorder.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/aero_gnc_core.dir/build.make CMakeFiles/aero_gnc_core.dir/drivers_c/flight_recorder.c.s
+.PHONY : drivers_c/flight_recorder.c.s
+
+drivers_c/hal_comms.o: drivers_c/hal_comms.c.o
+.PHONY : drivers_c/hal_comms.o
+
+# target to build an object file
+drivers_c/hal_comms.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/aero_gnc_core.dir/build.make CMakeFiles/aero_gnc_core.dir/drivers_c/hal_comms.c.o
+.PHONY : drivers_c/hal_comms.c.o
+
+drivers_c/hal_comms.i: drivers_c/hal_comms.c.i
+.PHONY : drivers_c/hal_comms.i
+
+# target to preprocess a source file
+drivers_c/hal_comms.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/aero_gnc_core.dir/build.make CMakeFiles/aero_gnc_core.dir/drivers_c/hal_comms.c.i
+.PHONY : drivers_c/hal_comms.c.i
+
+drivers_c/hal_comms.s: drivers_c/hal_comms.c.s
+.PHONY : drivers_c/hal_comms.s
+
+# target to generate assembly for a file
+drivers_c/hal_comms.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/aero_gnc_core.dir/build.make CMakeFiles/aero_gnc_core.dir/drivers_c/hal_comms.c.s
+.PHONY : drivers_c/hal_comms.c.s
 
 drivers_c/imu_spi_driver.o: drivers_c/imu_spi_driver.c.o
 .PHONY : drivers_c/imu_spi_driver.o
@@ -239,6 +300,30 @@ drivers_c/pwm_actuator.s: drivers_c/pwm_actuator.c.s
 drivers_c/pwm_actuator.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/aero_gnc_core.dir/build.make CMakeFiles/aero_gnc_core.dir/drivers_c/pwm_actuator.c.s
 .PHONY : drivers_c/pwm_actuator.c.s
+
+drivers_c/watchdog_monitor.o: drivers_c/watchdog_monitor.c.o
+.PHONY : drivers_c/watchdog_monitor.o
+
+# target to build an object file
+drivers_c/watchdog_monitor.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/aero_gnc_core.dir/build.make CMakeFiles/aero_gnc_core.dir/drivers_c/watchdog_monitor.c.o
+.PHONY : drivers_c/watchdog_monitor.c.o
+
+drivers_c/watchdog_monitor.i: drivers_c/watchdog_monitor.c.i
+.PHONY : drivers_c/watchdog_monitor.i
+
+# target to preprocess a source file
+drivers_c/watchdog_monitor.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/aero_gnc_core.dir/build.make CMakeFiles/aero_gnc_core.dir/drivers_c/watchdog_monitor.c.i
+.PHONY : drivers_c/watchdog_monitor.c.i
+
+drivers_c/watchdog_monitor.s: drivers_c/watchdog_monitor.c.s
+.PHONY : drivers_c/watchdog_monitor.s
+
+# target to generate assembly for a file
+drivers_c/watchdog_monitor.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/aero_gnc_core.dir/build.make CMakeFiles/aero_gnc_core.dir/drivers_c/watchdog_monitor.c.s
+.PHONY : drivers_c/watchdog_monitor.c.s
 
 src/aerodynamics/aero_lookup.o: src/aerodynamics/aero_lookup.cpp.o
 .PHONY : src/aerodynamics/aero_lookup.o
@@ -312,6 +397,30 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/hybrid_sim.dir/build.make CMakeFiles/hybrid_sim.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/network/udp_telemetry.o: src/network/udp_telemetry.cpp.o
+.PHONY : src/network/udp_telemetry.o
+
+# target to build an object file
+src/network/udp_telemetry.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/aero_gnc_core.dir/build.make CMakeFiles/aero_gnc_core.dir/src/network/udp_telemetry.cpp.o
+.PHONY : src/network/udp_telemetry.cpp.o
+
+src/network/udp_telemetry.i: src/network/udp_telemetry.cpp.i
+.PHONY : src/network/udp_telemetry.i
+
+# target to preprocess a source file
+src/network/udp_telemetry.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/aero_gnc_core.dir/build.make CMakeFiles/aero_gnc_core.dir/src/network/udp_telemetry.cpp.i
+.PHONY : src/network/udp_telemetry.cpp.i
+
+src/network/udp_telemetry.s: src/network/udp_telemetry.cpp.s
+.PHONY : src/network/udp_telemetry.s
+
+# target to generate assembly for a file
+src/network/udp_telemetry.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/aero_gnc_core.dir/build.make CMakeFiles/aero_gnc_core.dir/src/network/udp_telemetry.cpp.s
+.PHONY : src/network/udp_telemetry.cpp.s
+
 src/physics/atmosphere_1976.o: src/physics/atmosphere_1976.cpp.o
 .PHONY : src/physics/atmosphere_1976.o
 
@@ -359,6 +468,30 @@ src/physics/eom_solver.s: src/physics/eom_solver.cpp.s
 src/physics/eom_solver.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/aero_gnc_core.dir/build.make CMakeFiles/aero_gnc_core.dir/src/physics/eom_solver.cpp.s
 .PHONY : src/physics/eom_solver.cpp.s
+
+src/physics/sensor_actuator_models.o: src/physics/sensor_actuator_models.cpp.o
+.PHONY : src/physics/sensor_actuator_models.o
+
+# target to build an object file
+src/physics/sensor_actuator_models.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/aero_gnc_core.dir/build.make CMakeFiles/aero_gnc_core.dir/src/physics/sensor_actuator_models.cpp.o
+.PHONY : src/physics/sensor_actuator_models.cpp.o
+
+src/physics/sensor_actuator_models.i: src/physics/sensor_actuator_models.cpp.i
+.PHONY : src/physics/sensor_actuator_models.i
+
+# target to preprocess a source file
+src/physics/sensor_actuator_models.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/aero_gnc_core.dir/build.make CMakeFiles/aero_gnc_core.dir/src/physics/sensor_actuator_models.cpp.i
+.PHONY : src/physics/sensor_actuator_models.cpp.i
+
+src/physics/sensor_actuator_models.s: src/physics/sensor_actuator_models.cpp.s
+.PHONY : src/physics/sensor_actuator_models.s
+
+# target to generate assembly for a file
+src/physics/sensor_actuator_models.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/aero_gnc_core.dir/build.make CMakeFiles/aero_gnc_core.dir/src/physics/sensor_actuator_models.cpp.s
+.PHONY : src/physics/sensor_actuator_models.cpp.s
 
 src/physics/wind_turbulence.o: src/physics/wind_turbulence.cpp.o
 .PHONY : src/physics/wind_turbulence.o
@@ -432,6 +565,30 @@ src/telemetry/flight_blackbox.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/aero_gnc_core.dir/build.make CMakeFiles/aero_gnc_core.dir/src/telemetry/flight_blackbox.cpp.s
 .PHONY : src/telemetry/flight_blackbox.cpp.s
 
+tests/monte_carlo_runner.o: tests/monte_carlo_runner.cpp.o
+.PHONY : tests/monte_carlo_runner.o
+
+# target to build an object file
+tests/monte_carlo_runner.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/monte_carlo_runner.dir/build.make CMakeFiles/monte_carlo_runner.dir/tests/monte_carlo_runner.cpp.o
+.PHONY : tests/monte_carlo_runner.cpp.o
+
+tests/monte_carlo_runner.i: tests/monte_carlo_runner.cpp.i
+.PHONY : tests/monte_carlo_runner.i
+
+# target to preprocess a source file
+tests/monte_carlo_runner.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/monte_carlo_runner.dir/build.make CMakeFiles/monte_carlo_runner.dir/tests/monte_carlo_runner.cpp.i
+.PHONY : tests/monte_carlo_runner.cpp.i
+
+tests/monte_carlo_runner.s: tests/monte_carlo_runner.cpp.s
+.PHONY : tests/monte_carlo_runner.s
+
+# target to generate assembly for a file
+tests/monte_carlo_runner.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/monte_carlo_runner.dir/build.make CMakeFiles/monte_carlo_runner.dir/tests/monte_carlo_runner.cpp.s
+.PHONY : tests/monte_carlo_runner.cpp.s
+
 tests/sitl_harness.o: tests/sitl_harness.cpp.o
 .PHONY : tests/sitl_harness.o
 
@@ -467,16 +624,26 @@ help:
 	@echo "... gnc_rust_target"
 	@echo "... aero_gnc_core"
 	@echo "... hybrid_sim"
+	@echo "... monte_carlo_runner"
 	@echo "... sitl_harness"
 	@echo "... drivers_c/dma_transfer.o"
 	@echo "... drivers_c/dma_transfer.i"
 	@echo "... drivers_c/dma_transfer.s"
+	@echo "... drivers_c/flight_recorder.o"
+	@echo "... drivers_c/flight_recorder.i"
+	@echo "... drivers_c/flight_recorder.s"
+	@echo "... drivers_c/hal_comms.o"
+	@echo "... drivers_c/hal_comms.i"
+	@echo "... drivers_c/hal_comms.s"
 	@echo "... drivers_c/imu_spi_driver.o"
 	@echo "... drivers_c/imu_spi_driver.i"
 	@echo "... drivers_c/imu_spi_driver.s"
 	@echo "... drivers_c/pwm_actuator.o"
 	@echo "... drivers_c/pwm_actuator.i"
 	@echo "... drivers_c/pwm_actuator.s"
+	@echo "... drivers_c/watchdog_monitor.o"
+	@echo "... drivers_c/watchdog_monitor.i"
+	@echo "... drivers_c/watchdog_monitor.s"
 	@echo "... src/aerodynamics/aero_lookup.o"
 	@echo "... src/aerodynamics/aero_lookup.i"
 	@echo "... src/aerodynamics/aero_lookup.s"
@@ -486,12 +653,18 @@ help:
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/network/udp_telemetry.o"
+	@echo "... src/network/udp_telemetry.i"
+	@echo "... src/network/udp_telemetry.s"
 	@echo "... src/physics/atmosphere_1976.o"
 	@echo "... src/physics/atmosphere_1976.i"
 	@echo "... src/physics/atmosphere_1976.s"
 	@echo "... src/physics/eom_solver.o"
 	@echo "... src/physics/eom_solver.i"
 	@echo "... src/physics/eom_solver.s"
+	@echo "... src/physics/sensor_actuator_models.o"
+	@echo "... src/physics/sensor_actuator_models.i"
+	@echo "... src/physics/sensor_actuator_models.s"
 	@echo "... src/physics/wind_turbulence.o"
 	@echo "... src/physics/wind_turbulence.i"
 	@echo "... src/physics/wind_turbulence.s"
@@ -501,6 +674,9 @@ help:
 	@echo "... src/telemetry/flight_blackbox.o"
 	@echo "... src/telemetry/flight_blackbox.i"
 	@echo "... src/telemetry/flight_blackbox.s"
+	@echo "... tests/monte_carlo_runner.o"
+	@echo "... tests/monte_carlo_runner.i"
+	@echo "... tests/monte_carlo_runner.s"
 	@echo "... tests/sitl_harness.o"
 	@echo "... tests/sitl_harness.i"
 	@echo "... tests/sitl_harness.s"

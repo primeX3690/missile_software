@@ -7,11 +7,11 @@ C_DEFINES =
 
 C_INCLUDES = -I/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/include -I/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/drivers_c -isystem /usr/include/eigen3
 
-C_FLAGS = -O3 -DNDEBUG -fPIC -O3 -march=native -Wall -Wextra -Wpedantic
+C_FLAGS = -O3 -DNDEBUG -fPIC -O3 -march=native -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wno-sign-conversion
 
 CXX_DEFINES = 
 
 CXX_INCLUDES = -I/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/include -I/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/drivers_c -isystem /usr/include/eigen3
 
-CXX_FLAGS = -O3 -DNDEBUG -std=gnu++17 -fPIC -O3 -march=native -Wall -Wextra -Wpedantic
+CXX_FLAGS = -O3 -DNDEBUG -std=gnu++17 -fPIC -O3 -march=native -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wno-sign-conversion
 

@@ -6,5 +6,5 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -I/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/include -I/mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/drivers_c -isystem /usr/include/eigen3
 
-CXX_FLAGS = -O3 -DNDEBUG -std=gnu++17 -fPIE -O3 -march=native -Wall -Wextra -Wpedantic
+CXX_FLAGS = -O3 -DNDEBUG -std=gnu++17 -fPIE -O3 -march=native -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wno-sign-conversion
 

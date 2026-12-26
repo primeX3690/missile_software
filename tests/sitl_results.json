@@ -24,9 +24,9 @@
     "pass": true
   },
   "test4_latency_memory": {
-    "mean_us": 0.3261,
-    "p99_us": 0.5210,
-    "max_us": 59.5140,
+    "mean_us": 0.2564,
+    "p99_us": 0.3800,
+    "max_us": 53.8830,
     "threshold_us": 100.0,
     "heap_allocs": 0,
     "pass": true

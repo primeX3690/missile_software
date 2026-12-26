@@ -1,6 +1,7 @@
 //! Circular Loiter Holding Pattern & Descent Angle Control Guidance (DACG).
 //! Strictly `no_std` compatible with zero heap allocations.
 
+use crate::math;
 use core::f64::consts::PI;
 
 #[inline]
@@ -86,8 +87,8 @@ impl LoiterPattern {
                 self.angle -= 2.0 * PI;
             }
         }
-        let target_x = self.center_x + self.radius * self.angle.cos();
-        let target_y = self.center_y + self.radius * self.angle.sin();
+        let target_x = self.center_x + self.radius * math::cos(self.angle);
+        let target_y = self.center_y + self.radius * math::sin(self.angle);
         (target_x, target_y)
     }
 
@@ -120,7 +121,7 @@ impl LoiterPattern {
             self.phase = LoiterPhase::DescentTransition;
             // Smooth raised-cosine blend 0 -> 1 over transition duration
             let u = clamp_f64(t_trans / self.transition_duration_s, 0.0, 1.0);
-            let blend = 0.5 * (1.0 - (PI * u).cos());
+            let blend = 0.5 * (1.0 - math::cos(PI * u));
             let desired_pitch = blend * self.target_descent_angle_rad;
             self.current_pitch_cmd_rad = desired_pitch;
 
@@ -144,7 +145,7 @@ impl LoiterPattern {
     pub fn is_in_descent_corridor(&self, x: f64, y: f64, z: f64, max_corridor_radius: f64) -> bool {
         let dx = x - self.center_x;
         let dy = y - self.center_y;
-        let dist_horiz = (dx * dx + dy * dy).sqrt();
+        let dist_horiz = math::sqrt(dx * dx + dy * dy);
         dist_horiz <= max_corridor_radius && z >= 0.0 && z <= (self.loiter_altitude + 200.0)
     }
 }

@@ -1,6 +1,8 @@
 //! 3D True & Augmented Proportional Navigation (APN) guidance law.
 //! Strictly `no_std` compatible with zero heap allocations.
 
+use crate::math;
+
 #[inline]
 fn dot3(a: [f64; 3], b: [f64; 3]) -> f64 {
     a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
@@ -21,7 +23,7 @@ fn norm3(a: [f64; 3]) -> f64 {
     if s <= 0.0 {
         0.0
     } else {
-        s.sqrt()
+        math::sqrt(s)
     }
 }
 
@@ -135,7 +137,7 @@ impl ProportionalNavigation {
         ];
 
         let r_sq = dot3(r, r);
-        let r_mag = r_sq.sqrt();
+        let r_mag = math::sqrt(r_sq);
         self.last_range = r_mag;
 
         if r_mag < 1e-2 {

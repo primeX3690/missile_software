@@ -539,4 +539,5 @@ CMakeFiles/aero_gnc_core.dir/src/physics/eom_solver.cpp.o: \
  /usr/include/eigen3/Eigen/src/Eigenvalues/GeneralizedEigenSolver.h \
  /usr/include/eigen3/Eigen/src/Eigenvalues/RealQZ.h \
  /usr/include/eigen3/Eigen/src/Eigenvalues/MatrixBaseEigenvalues.h \
- /usr/include/eigen3/Eigen/Geometry
+ /usr/include/eigen3/Eigen/Geometry \
+ /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/include/physics/coordinate_frames.hpp

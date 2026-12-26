@@ -9,8 +9,16 @@ edition = "2021"
 name = "gnc_rust"
 crate-type = ["staticlib", "rlib"]
 
+[features]
+default = ["std"]
+std = ["dep:serde", "dep:serde_json", "dep:tokio"]
+
 [dependencies]
-nalgebra = "0.32"
-serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0"
-tokio = { version = "1.0", features = ["full"] }
+nalgebra = { version = "0.32", default-features = false }
+libm = "0.2"
+serde = { version = "1.0", features = ["derive"], optional = true }
+serde_json = { version = "1.0", optional = true }
+tokio = { version = "1.0", features = ["full"], optional = true }
+
+[dev-dependencies]
+proptest = "1.5"

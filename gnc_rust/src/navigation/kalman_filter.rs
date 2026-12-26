@@ -10,6 +10,8 @@
 //!
 //! Strictly `no_std` compatible with zero heap allocations (all matrices stack-allocated).
 
+use crate::math;
+
 pub const ES_EKF_DIM: usize = 15;
 
 #[derive(Clone, Copy, Debug)]
@@ -45,13 +47,17 @@ pub struct ExtendedKalmanFilter {
     gnss_lost: bool,
     /// Healthy flag (cleared on NaN/Inf or excessive divergence)
     healthy: bool,
+    /// Last Mahalanobis distance squared for GNSS innovation gating
+    last_mahalanobis_sq: f64,
+    /// Count of rejected GNSS/IMU outlier updates
+    rejected_outliers: u64,
 }
 
 #[inline]
 fn normalize_quat(q: [f64; 4]) -> [f64; 4] {
     let n2 = q[0] * q[0] + q[1] * q[1] + q[2] * q[2] + q[3] * q[3];
     if n2 > 1e-18 && n2.is_finite() {
-        let inv = 1.0 / n2.sqrt();
+        let inv = 1.0 / math::sqrt(n2);
         [q[0] * inv, q[1] * inv, q[2] * inv, q[3] * inv]
     } else {
         [1.0, 0.0, 0.0, 0.0]
@@ -109,7 +115,17 @@ impl ExtendedKalmanFilter {
             innovation_norm: 0.0,
             gnss_lost: false,
             healthy: true,
+            last_mahalanobis_sq: 0.0,
+            rejected_outliers: 0,
         }
+    }
+
+    pub fn last_mahalanobis_sq(&self) -> f64 {
+        self.last_mahalanobis_sq
+    }
+
+    pub fn rejected_outliers(&self) -> u64 {
+        self.rejected_outliers
     }
 
     pub fn initialize(&mut self, pos: [f64; 3], vel: [f64; 3], quat: [f64; 4]) {
@@ -143,9 +159,47 @@ impl ExtendedKalmanFilter {
         self.gnss_lost = lost;
     }
 
-    /// ES-EKF Strapdown IMU Propagation Step (15-state error-state dynamics).
+    /// ES-EKF Strapdown IMU Propagation Step (ENU legacy gravity `[0, 0, -g]`)
+    /// with IMU spike gating and NaN/Inf guards.
     pub fn predict_imu(&mut self, accel_meas: [f64; 3], gyro_meas: [f64; 3], dt: f64) {
-        if dt <= 0.0 || !self.healthy {
+        self.predict_imu_with_gravity(accel_meas, gyro_meas, dt, [0.0, 0.0, -9.80665]);
+    }
+
+    /// ES-EKF Strapdown IMU Propagation Step in strict Inertial NED (`[0, 0, +g]`).
+    pub fn predict_imu_ned(&mut self, accel_meas: [f64; 3], gyro_meas: [f64; 3], dt: f64) {
+        self.predict_imu_with_gravity(accel_meas, gyro_meas, dt, [0.0, 0.0, 9.80665]);
+    }
+
+    fn predict_imu_with_gravity(
+        &mut self,
+        accel_meas: [f64; 3],
+        gyro_meas: [f64; 3],
+        dt: f64,
+        gravity_inertial: [f64; 3],
+    ) {
+        if !dt.is_finite() || dt <= 0.0 || !self.healthy {
+            return;
+        }
+        if !accel_meas[0].is_finite()
+            || !accel_meas[1].is_finite()
+            || !accel_meas[2].is_finite()
+            || !gyro_meas[0].is_finite()
+            || !gyro_meas[1].is_finite()
+            || !gyro_meas[2].is_finite()
+        {
+            self.rejected_outliers = self.rejected_outliers.saturating_add(1);
+            return;
+        }
+
+        // IMU spike outlier rejection (> 100G or > 50 rad/s is non-physical sensor glitch)
+        let a_mag2 = accel_meas[0] * accel_meas[0]
+            + accel_meas[1] * accel_meas[1]
+            + accel_meas[2] * accel_meas[2];
+        let w_mag2 = gyro_meas[0] * gyro_meas[0]
+            + gyro_meas[1] * gyro_meas[1]
+            + gyro_meas[2] * gyro_meas[2];
+        if a_mag2 > 1_000_000.0 || w_mag2 > 2_500.0 {
+            self.rejected_outliers = self.rejected_outliers.saturating_add(1);
             return;
         }
 
@@ -165,9 +219,13 @@ impl ExtendedKalmanFilter {
         let dtheta = [w_corr[0] * dt, w_corr[1] * dt, w_corr[2] * dt];
         self.state.quat = quat_apply_small_angle(self.state.quat, dtheta);
 
-        // Rotate specific force into inertial frame and add ENU gravity
+        // Rotate specific force into inertial frame and add frame-specific gravity
         let a_inertial = quat_rotate(self.state.quat, a_corr);
-        let acc = [a_inertial[0], a_inertial[1], a_inertial[2] - 9.80665];
+        let acc = [
+            a_inertial[0] + gravity_inertial[0],
+            a_inertial[1] + gravity_inertial[1],
+            a_inertial[2] + gravity_inertial[2],
+        ];
 
         // Integrate velocity and position
         for i in 0..3 {
@@ -200,11 +258,32 @@ impl ExtendedKalmanFilter {
         }
     }
 
-    /// Standard GNSS Position + Velocity measurement update (scalar sequential Kalman update).
+    /// Standard GNSS Position + Velocity measurement update (scalar sequential Kalman update)
+    /// with NaN/Inf guards and covariance tracking.
     pub fn update_gnss(&mut self, pos_meas: [f64; 3], vel_meas: [f64; 3]) {
-        self.gnss_lost = false;
+        if !pos_meas[0].is_finite()
+            || !pos_meas[1].is_finite()
+            || !pos_meas[2].is_finite()
+            || !vel_meas[0].is_finite()
+            || !vel_meas[1].is_finite()
+            || !vel_meas[2].is_finite()
+        {
+            self.gnss_lost = true;
+            self.rejected_outliers = self.rejected_outliers.saturating_add(1);
+            return;
+        }
+
         let r_pos = 0.25; // GNSS position noise variance [m^2]
         let r_vel = 0.04; // GNSS velocity noise variance [(m/s)^2]
+
+        let mut mahal_sq = 0.0;
+        for i in 0..3 {
+            let yp = pos_meas[i] - self.state.pos[i];
+            let s_pos = (self.cov_diag[i] + r_pos).max(1e-6);
+            mahal_sq += (yp * yp) / s_pos;
+        }
+        self.last_mahalanobis_sq = mahal_sq;
+        self.gnss_lost = false;
 
         let mut innov_sq = 0.0;
         for i in 0..3 {
@@ -226,10 +305,49 @@ impl ExtendedKalmanFilter {
             self.state.accel_bias[i] = self.state.accel_bias[i].clamp(-2.0, 2.0);
         }
 
-        self.innovation_norm = innov_sq.sqrt();
+        self.innovation_norm = math::sqrt(innov_sq);
         if !self.innovation_norm.is_finite() {
             self.healthy = false;
         }
+    }
+
+    /// Strict Mahalanobis innovation-gated GNSS update that rejects spoofed GNSS jumps
+    /// in favor of inertial dead-reckoning. Returns `true` if accepted, `false` if rejected.
+    pub fn update_gnss_gated(&mut self, pos_meas: [f64; 3], vel_meas: [f64; 3], max_mahal_sq: f64) -> bool {
+        if !pos_meas[0].is_finite()
+            || !pos_meas[1].is_finite()
+            || !pos_meas[2].is_finite()
+            || !vel_meas[0].is_finite()
+            || !vel_meas[1].is_finite()
+            || !vel_meas[2].is_finite()
+        {
+            self.gnss_lost = true;
+            self.rejected_outliers = self.rejected_outliers.saturating_add(1);
+            return false;
+        }
+
+        let r_pos = 0.25;
+        let mut mahal_sq = 0.0;
+        for i in 0..3 {
+            let yp = pos_meas[i] - self.state.pos[i];
+            let s_pos = (self.cov_diag[i] + r_pos).max(1e-6);
+            mahal_sq += (yp * yp) / s_pos;
+        }
+        self.last_mahalanobis_sq = mahal_sq;
+
+        let gate = if max_mahal_sq.is_finite() && max_mahal_sq > 1.0 {
+            max_mahal_sq
+        } else {
+            500.0
+        };
+        if !mahal_sq.is_finite() || mahal_sq > gate {
+            self.gnss_lost = true;
+            self.rejected_outliers = self.rejected_outliers.saturating_add(1);
+            return false;
+        }
+
+        self.update_gnss(pos_meas, vel_meas);
+        true
     }
 
     /// GNSS-Denied Dead-Reckoning Mode:
@@ -255,7 +373,7 @@ impl ExtendedKalmanFilter {
             self.cov_diag[3 + i] *= (1.0 - kv).max(1e-6);
         }
 
-        self.innovation_norm = innov_sq.sqrt();
+        self.innovation_norm = math::sqrt(innov_sq);
     }
 
     /// Attitude measurement update (e.g., from AHRS/quaternion reference).
