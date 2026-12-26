@@ -1,2 +1,0 @@
-C:\Users\ACER\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin\ar.exe qc libenvironment_research.a CMakeFiles/environment_research.dir/src/atmosphere.cpp.obj CMakeFiles/environment_research.dir/src/wind_field.cpp.obj
-C:\Users\ACER\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin\ranlib.exe libenvironment_research.a

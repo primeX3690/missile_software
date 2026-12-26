@@ -1,1 +1,0 @@
-/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/monte_carlo_runner.dir/link.d CMakeFiles/monte_carlo_runner.dir/tests/monte_carlo_runner.cpp.o -o monte_carlo_runner  libaero_gnc_core.a /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/target/release/libgnc_rust.a -lpthread -lm -ldl

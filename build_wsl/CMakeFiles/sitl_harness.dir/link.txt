@@ -1,1 +1,0 @@
-/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/sitl_harness.dir/link.d CMakeFiles/sitl_harness.dir/tests/sitl_harness.cpp.o -o sitl_harness  libaero_gnc_core.a /mnt/c/Users/ACER/OneDrive/Desktop/missiles_simulator/target/release/libgnc_rust.a -lpthread -lm -ldl
